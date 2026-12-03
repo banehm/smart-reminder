@@ -147,6 +147,21 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void saveBackup(String fileName, String base64) {
+            try {
+                if (base64 == null || base64.isEmpty()) {
+                    throw new IllegalArgumentException("Invalid backup data");
+                }
+                byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+                queueSave(fileName, bytes);
+            } catch (Exception e) {
+                runOnUiThread(() ->
+                    Toast.makeText(MainActivity.this, "ساخت فایل پشتیبان ناموفق بود", Toast.LENGTH_SHORT).show()
+                );
+            }
+        }
+
+        @JavascriptInterface
         public void saveFile(String fileName, String dataUrl) {
             try {
                 if (dataUrl == null || !dataUrl.contains(",")) {
@@ -154,31 +169,35 @@ public class MainActivity extends Activity {
                 }
                 String encoded = dataUrl.substring(dataUrl.indexOf(',') + 1);
                 byte[] bytes = Base64.decode(encoded, Base64.DEFAULT);
-                if (bytes.length > 20 * 1024 * 1024) {
-                    throw new IllegalArgumentException("File is too large");
-                }
-                pendingSaveBytes = bytes;
-                String safeName = fileName == null ? "invoice-backup.json" : fileName;
-                safeName = Pattern.compile("[^\\p{L}\\p{N}._-]").matcher(safeName).replaceAll("_");
-                if (safeName.isEmpty()) safeName = "invoice-backup.json";
-                pendingSaveName = safeName;
-                runOnUiThread(() -> {
-                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-                    intent.addCategory(Intent.CATEGORY_OPENABLE);
-                    intent.setType("application/json");
-                    intent.putExtra(Intent.EXTRA_TITLE, pendingSaveName);
-                    try {
-                        startActivityForResult(intent, REQUEST_SAVE_JSON);
-                    } catch (Exception e) {
-                        pendingSaveBytes = null;
-                        Toast.makeText(MainActivity.this, "ذخیره فایل ممکن نشد", Toast.LENGTH_SHORT).show();
-                    }
-                });
+                queueSave(fileName, bytes);
             } catch (Exception e) {
                 runOnUiThread(() ->
                     Toast.makeText(MainActivity.this, "ساخت فایل پشتیبان ناموفق بود", Toast.LENGTH_SHORT).show()
                 );
             }
+        }
+
+        private void queueSave(String fileName, byte[] bytes) {
+            if (bytes == null || bytes.length > 20 * 1024 * 1024) {
+                throw new IllegalArgumentException("File is too large");
+            }
+            pendingSaveBytes = bytes;
+            String safeName = fileName == null ? "invoice-backup.json" : fileName;
+            safeName = Pattern.compile("[^\\p{L}\\p{N}._-]").matcher(safeName).replaceAll("_");
+            if (safeName.isEmpty()) safeName = "invoice-backup.json";
+            pendingSaveName = safeName;
+            runOnUiThread(() -> {
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("application/json");
+                intent.putExtra(Intent.EXTRA_TITLE, pendingSaveName);
+                try {
+                    startActivityForResult(intent, REQUEST_SAVE_JSON);
+                } catch (Exception e) {
+                    pendingSaveBytes = null;
+                    Toast.makeText(MainActivity.this, "ذخیره فایل ممکن نشد", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 
