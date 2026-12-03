@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#155a3f">
-  <title>فاکتورساز خشکبار | عمده و خرده</title>
+  <title>فاکتورساز خشکبار مجیدی | عمده و خرده</title>
   <style>
     :root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; font-synthesis: none; --deep:#165b41; --ink:#19362a; --muted:#6a786f; --line:#dfe8e1; --paper:#fff; --green:#edf7ed; }
     * { box-sizing: border-box; }
@@ -15,7 +15,7 @@
     input, textarea, select { min-width:0; max-width:100%; color:var(--ink); border:1px solid #d5e1d8; border-radius:8px; background:#fff; }
     input:focus, textarea:focus, select:focus { outline:2px solid #9dcdb0; outline-offset:0; border-color:#45976b; }
     .wrap { width:100%; max-width:1050px; margin:0 auto; padding:14px; }
-    .hero { padding:20px 20px 17px; background:linear-gradient(125deg,#165b41,#23825c); color:#fff; border-radius:17px; margin-bottom:14px; }
+    .hero { padding:20px 20px 17px; background:linear-gradient(125deg,#165b41,#23825c); color:#fff; border-radius:17px; margin-bottom:14px; text-align:center; }
     .hero h1 { font-size:22px; line-height:1.45; margin:0 0 6px; }
     .hero .subtitle { font-size:12px; line-height:1.8; opacity:.92; }
     .hero .date { display:inline-block; margin-top:12px; border-radius:9px; padding:7px 10px; background:#ffffff25; font-weight:bold; font-size:13px; }
@@ -23,6 +23,9 @@
     .panel { min-width:0; padding:16px; background:var(--paper); border:1px solid #e3ebe4; box-shadow:0 3px 22px #174b2910; border-radius:15px; }
     .panel h2 { margin:0 0 12px; font-size:17px; }
     .toolbar, .actions { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .toolbar { position:fixed; top:env(safe-area-inset-top, 0px); left:50%; transform:translateX(-50%); width:calc(100% - 28px); max-width:1022px; z-index:1100; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; padding:8px; background:#fff; border:1px solid #e3ebe4; border-radius:0 0 14px 14px; box-shadow:0 4px 16px #174b2918; }
+    .toolbar .btn { width:100%; min-width:0; }
+    .toolbar-spacer { height:64px; }
     .btn { border-radius:10px; padding:10px 13px; line-height:1.5; font-weight:bold; font-size:12px; }
     .btn.primary { background:var(--deep); color:#fff; }
     .btn.soft { background:#e9f3ec; color:#206a42; }
@@ -30,21 +33,24 @@
     .section-note { font-size:12px; line-height:1.9; color:var(--muted); margin:6px 0 11px; }
     .table-wrap { width:100%; min-width:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
     table { width:100%; max-width:100%; table-layout:fixed; border-spacing:0; border-collapse:collapse; direction:rtl; }
-    col.name { width:30%; }
-    col.weight { width:19%; }
-    col.price { width:24%; }
-    col.sum { width:20%; }
-    col.remove { width:7%; }
+    col.name { width:27%; }
+    col.weight { width:18%; }
+    col.price { width:22%; }
+    col.sum { width:19%; }
+    col.remove { width:14%; }
     thead th { padding:11px 2px; background:#e7f3e7; color:#23583a; text-align:center; font-size:12px; font-weight:bold; line-height:1.55; overflow-wrap:anywhere; }
     thead th:first-child { text-align:right; padding-right:9px; }
     tbody td { border-top:1px solid #e9eee9; padding:7px 3px; vertical-align:middle; min-width:0; text-align:center; }
     tbody tr:nth-child(even):not(.category) { background:#fcfdfb; }
     .name-cell { padding-right:6px; }
     .name-wrap { display:block; min-width:0; }
-    .product { display:block; min-width:0; width:100%; height:48px; padding:7px 6px; line-height:1.5; resize:none; overflow-y:auto; text-align:right; font-size:12px; overflow-wrap:anywhere; }
+    .product { display:block; min-width:0; width:100%; height:48px; min-height:48px; max-height:48px; padding:0 3px; line-height:46px; resize:none; overflow:hidden; text-align:center; font-size:12px; font-weight:700; overflow-wrap:anywhere; white-space:pre-wrap; direction:rtl; }
+    .product.multiline { padding:8px 3px; line-height:1.3; }
     .delete { flex:0 0 22px; padding:0; width:22px; height:26px; border-radius:7px; background:#fff0ed; color:#ac4444; font-size:17px; line-height:1; }
     .delete-cell { padding:3px 1px; }
-    .delete-cell .delete { display:block; margin:auto; width:100%; max-width:25px; }
+    .delete-cell .row-actions { display:flex; align-items:center; justify-content:center; gap:2px; direction:rtl; min-width:0; }
+    .delete-cell .row-actions .drag-handle { position:static; flex:0 0 14px; width:14px; height:23px; margin:0; border-radius:6px; background:#edf5ed; color:#789784; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; font-size:12px; padding:0; z-index:1; }
+    .delete-cell .row-actions .delete { display:block; flex:0 0 22px; width:22px; height:23px; max-width:none; margin:0; padding:0; border-radius:7px; background:#fff0ed; color:#ac4444; font-size:15px; line-height:1; }
     .weight-box { display:flex; align-items:stretch; height:48px; width:100%; min-width:0; overflow:hidden; border-radius:8px; border:1px solid #d5e1d8; background:#fff; }
     .weight-box:focus-within { outline:2px solid #9dcdb0; border-color:#45976b; }
     .weight-input { display:block; width:56%; min-width:0; height:100%; border:0; border-radius:0; background:transparent; padding:0 1px; text-align:center; font-size:12px; font-weight:bold; direction:ltr; font-variant-numeric:tabular-nums; }
@@ -81,14 +87,16 @@
       .hero h1 { font-size:19px; }
       .panel { padding:11px; border-radius:13px; }
       .panel h2 { font-size:16px; }
-      .toolbar .btn { flex:1 1 auto; }
+      .toolbar { width:calc(100% - 20px); max-width:none; }
+      .toolbar .btn { padding:10px 8px; }
       .editor { min-height:250px; }
     }
     @media(max-width:420px) {
       .wrap { padding:7px; }
+      .toolbar { width:calc(100% - 14px); }
       .hero { padding:14px 12px; border-radius:12px; }
       .panel { padding:8px; border-radius:12px; }
-      col.name { width:30%; } col.weight { width:19%; } col.price { width:24%; } col.sum { width:20%; } col.remove { width:7%; }
+      col.name { width:27%; } col.weight { width:18%; } col.price { width:22%; } col.sum { width:19%; } col.remove { width:14%; }
       thead th { font-size:10px; padding:9px 2px; }
       thead th:first-child { padding-right:6px; }
       tbody td { padding:6px 2px; }
@@ -104,7 +112,7 @@
       .btn { padding:10px 8px; }
     }
     @media(max-width:345px) {
-      col.name { width:29%; } col.weight { width:19%; } col.price { width:24%; } col.sum { width:21%; } col.remove { width:7%; }
+      col.name { width:25%; } col.weight { width:18%; } col.price { width:21%; } col.sum { width:21%; } col.remove { width:15%; }
       .product { font-size:10px; }
       .number-field, .total-cell { font-size:10px; }
       thead th { font-size:9.5px; }
@@ -117,7 +125,7 @@
       .layout { display:block; }
       .hero { color:#000; background:#fff; }
       .panel { box-shadow:none; border:0; }
-      .toolbar,.actions,.settings,.section-note,.delete { display:none!important; }
+      .toolbar,.toolbar-spacer,.actions,.settings,.section-note,.delete { display:none!important; }
       .product,.number-field,.weight-box,.sum-box { border:0; }
       .editor { border:0; min-height:0; }
     }
@@ -128,34 +136,43 @@
     .mode-tab.active { background:var(--deep); color:#fff; box-shadow:0 2px 7px #174b2926; }
     .mode-tab:focus-visible { outline:2px solid #65a989; outline-offset:1px; }
     .mode-caption { font-size:11px; color:#667c6e; padding:0 2px; margin:-4px 0 11px; }
-    .product { height:48px; padding:0 19px 0 3px; font-size:12px; text-align:center; font-weight:700; line-height:48px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+    .product { height:48px; min-height:48px; max-height:48px; padding:0 19px 0 3px; font-size:12px; line-height:46px; text-align:center; font-weight:700; text-overflow:clip; white-space:pre-wrap; overflow:hidden; }
+    .product.multiline { padding:8px 19px 8px 3px; line-height:1.3; }
     .name-wrap { position:relative; display:block; width:100%; }
     .drag-handle { position:absolute; right:2px; top:3px; height:42px; width:16px; border:0; border-radius:6px; background:#edf5ed; color:#789784; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; font-size:14px; padding:0; z-index:1; }
     .drag-handle:active { cursor:grabbing; background:#cae4cf; }
-    .category-wrap { position:relative; padding-right:31px; }
-    .category .drag-handle { right:7px; top:calc(50% - 20px); height:40px; width:21px; background:#e7d0f3; color:#84359a; }
+    .category-wrap { position:relative; display:flex; align-items:center; gap:6px; padding:7px 8px; }
+    .category-wrap > input { flex:1 1 auto; min-width:0; width:auto; }
+    .category-wrap .row-actions { display:flex; flex:0 0 auto; align-items:center; justify-content:center; gap:2px; direction:rtl; }
+    .category-wrap .row-actions .drag-handle { position:static; flex:0 0 16px; width:16px; height:23px; margin:0; border-radius:6px; background:#e7d0f3; color:#84359a; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; font-size:12px; padding:0; z-index:1; }
+    .category-wrap .row-actions .delete { display:block; flex:0 0 22px; width:22px; height:23px; margin:0; padding:0; border-radius:7px; background:#fff0ed; color:#ac4444; font-size:15px; line-height:1; }
     .category input { text-align:center; font-weight:800; }
     tbody tr.dragging-source { opacity:.36; }
     tbody tr.drop-before td { border-top:3px solid #1b8654 !important; }
     tbody tr.drop-after td { border-bottom:3px solid #1b8654 !important; }
     .drag-ghost { position:fixed; left:12px; top:0; max-width:calc(100vw - 24px); z-index:1000; pointer-events:none; background:#155b40; color:white; padding:10px 16px; border-radius:10px; font-size:13px; font-weight:800; box-shadow:0 8px 25px #163f304a; opacity:.96; transform:translateY(-50%); direction:rtl; }
-    .drag-hint { margin:7px 1px 0; font-size:11px; color:#75877a; line-height:1.8; }
     .draft-status { font-size:11px; color:#8b6a39; padding-top:1px; min-height:16px; }
     .settings .backup-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
     .settings .backup-actions .btn { flex:1; }
     @media(max-width:420px) {
-      .product { font-size:11px; padding-right:16px; padding-left:1px; }
+      .product { font-size:11px; padding:5px 3px; }
+      .product.multiline { padding:8px 3px; }
       .drag-handle { width:14px; font-size:12px; right:1px; }
       .mode-tab { font-size:13px; padding:10px 7px; }
     }
-    @media print { .mode-bar, .mode-caption, .drag-handle, .drag-hint, .draft-status { display:none!important; } }
+    @media print { .mode-bar, .mode-caption, .drag-handle, .draft-status { display:none!important; } }
   </style>
 </head>
 <body>
   <main class="wrap">
+    <div class="toolbar" role="group" aria-label="عملیات محصولات">
+      <button type="button" class="btn primary" id="add">＋ محصول جدید</button>
+      <button type="button" class="btn soft" id="addCategory">＋ دسته‌بندی</button>
+      <button type="button" class="btn warn" id="clear">حذف همه</button>
+    </div>
+    <div class="toolbar-spacer" aria-hidden="true"></div>
     <header class="hero">
-      <h1>🧾 فاکتورساز خشکبار</h1>
-      <div class="subtitle">فاکتورهای مستقل عمده و خرده؛ بدون اسکرول افقی</div>
+      <h1>🧾 فاکتورساز خشکبار مجیدی</h1>
       <div class="date" id="date">تاریخ شمسی</div>
     </header>
     <div class="layout">
@@ -166,11 +183,6 @@
           <button type="button" role="tab" aria-selected="false" class="mode-tab" data-mode="wholesale" id="wholesale-tab">📦 عمده</button>
         </div>
         <p class="mode-caption">هر بخش محصولات، قیمت‌ها، تنظیمات و متن مخصوص خودش را دارد.</p>
-        <div class="toolbar">
-          <button type="button" class="btn primary" id="add">＋ محصول جدید</button>
-          <button type="button" class="btn soft" id="addCategory">＋ دسته‌بندی</button>
-          <button type="button" class="btn warn" id="clear">حذف همه</button>
-        </div>
         <div class="table-wrap">
           <table aria-label="جدول محصولات فاکتور">
             <colgroup><col class="name"><col class="weight"><col class="price"><col class="sum"><col class="remove"></colgroup>
@@ -178,9 +190,7 @@
             <tbody id="rows"></tbody>
           </table>
         </div>
-        <p class="drag-hint">برای تغییر جای محصولات و دسته‌بندی‌ها، علامت ⠿ کنار هر ردیف را نگه دارید و بالا یا پایین بکشید.</p>
         <div class="total-bar"><span>جمع کل فاکتور</span><strong id="grand">۰ تومان</strong></div>
-        <p class="section-note" id="priceNote">قیمت هر کیلو یا واحد را به تومان وارد کنید. هنگام تایپ، قیمت‌ها سه‌رقمی جدا می‌شوند.</p>
       </section>
       <section class="panel" aria-labelledby="copy-heading">
         <h2 id="copy-heading">📋 متن آماده کپی و ارسال — <span id="copy-mode-title">خرده</span></h2>
@@ -218,6 +228,7 @@
       const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
       const ascii = value => String(value ?? '').replace(/[۰-۹]/g, c => String(digits.indexOf(c))).replace(/[٠-٩]/g, c => String(arabicDigits.indexOf(c)));
       const fmt = n => new Intl.NumberFormat('fa-IR',{maximumFractionDigits:3}).format(Number(n)||0);
+      const fmtEnglish = n => new Intl.NumberFormat('en-US',{maximumFractionDigits:3}).format(Number(n)||0);
       const toNum = value => {
         const normalized = ascii(value).replace(/[٬,\s]/g, '').replace(/٫/g,'.');
         return Math.max(0, Number(normalized) || 0);
@@ -262,7 +273,7 @@
         return {
           items:Array.isArray(ws.items) ? ws.items.map(row=>({
             ...row, id:String(row?.id||uniqueId()), type:row?.type==='category'?'category':'product',
-            name:String(row?.name||''), qty:String(row?.qty??'1'), unit:String(row?.unit||'کیلو'), price:cleanPrice(row?.price||'')
+            name:String(row?.name||''), qty:String(row?.qty??''), unit:String(row?.unit||'کیلو'), price:cleanPrice(row?.price||'')
           })) : [],
           settings:{...defaults,...(ws.settings||{})},
           manualOutput:typeof ws.manualOutput==='string' ? ws.manualOutput : null
@@ -276,10 +287,12 @@
       const fullMoney = value => fmt(value)+' تومان';
       const labelMode = () => state.active==='retail' ? 'خرده' : 'عمده';
       function draftText(ws=workspace()) {
-        const lines = [ws.settings.greeting,'','تاریخ : '+today(),'','سفارشات :'];
+        const lines = [ws.settings.greeting,'','تاریخ : '+today(),''];
         for (const row of ws.items) {
-          if (row.type==='category' || !row.name.trim()) continue;
-          lines.push(`${row.name.trim()} ${fmt(toNum(row.qty))} ${row.unit||'کیلو'} ${fullMoney(cost(row))}`);
+          if (row.type==='category' || !row.name.trim() || toNum(row.qty)<=0) continue;
+          const unit = row.unit==='کیلو' ? 'ک' : (row.unit||'ک');
+          const unitPrice = fmt(toNum(row.price)/1000);
+          lines.push(`${row.name.trim()} ${fmt(toNum(row.qty))} ${unit} ${unitPrice} ت`);
         }
         const total = ws.items.reduce((sum,row)=>row.type==='category'?sum:sum+cost(row),0);
         lines.push('','جمع کل : '+fullMoney(total),'');
@@ -297,14 +310,100 @@
           const row=ws.items.find(item=>item.id===tr.dataset.rowId);
           if (!row || row.type==='category') return;
           const amount=tr.querySelector('.amount-value');
-          if (amount) amount.textContent=fmt(cost(row));
+          if (amount) amount.textContent=fmtEnglish(cost(row));
         });
         $('grand').textContent=fullMoney(grand);
-        $('priceNote').textContent='قیمت هر کیلو یا واحد برحسب تومان است؛ مثلاً 200000 به شکل 200٬000 نمایش داده می‌شود.';
         if (overwriteDraft) ws.manualOutput=null;
         $('output').value = ws.manualOutput===null ? draftText(ws) : ws.manualOutput;
         $('draftStatus').textContent = ws.manualOutput===null ? '' : '✎ متن این فاکتور دستی ویرایش شده؛ با «به‌روزرسانی متن» دوباره از محصولات ساخته می‌شود.';
         persist();
+      }
+      const nameMeasureCanvas=document.createElement('canvas');
+      const nameMeasureContext=nameMeasureCanvas.getContext('2d');
+      const plainProductName=value=>String(value ?? '').replace(/\r?\n/g,' ').replace(/[\t ]+/g,' ');
+      function measureProductName(text,input,size) {
+        const style=getComputedStyle(input);
+        if (nameMeasureContext) {
+          nameMeasureContext.font=`${style.fontWeight} ${size}px ${style.fontFamily}`;
+          return nameMeasureContext.measureText(text).width;
+        }
+        return Array.from(text).length*size*.65;
+      }
+      function splitProductName(text,input,size,availableWidth) {
+        const words=text.trim().split(/\s+/).filter(Boolean);
+        if (words.length<2) return text;
+        let best=null, bestScore=Infinity;
+        for (let i=1;i<words.length;i++) {
+          const left=words.slice(0,i).join(' ');
+          const right=words.slice(i).join(' ');
+          const leftWidth=measureProductName(left,input,size);
+          const rightWidth=measureProductName(right,input,size);
+          if (leftWidth<=availableWidth && rightWidth<=availableWidth) {
+            const score=Math.abs(leftWidth-rightWidth);
+            if (score<bestScore) {bestScore=score;best=left+'\n'+right;}
+          }
+        }
+        if (best) return best;
+        // If a single word is unusually long, choose the least-overflowing word boundary;
+        // overflow-wrap:anywhere remains a final safeguard for very narrow screens.
+        let fallback=null, fallbackScore=Infinity;
+        for (let i=1;i<words.length;i++) {
+          const left=words.slice(0,i).join(' ');
+          const right=words.slice(i).join(' ');
+          const score=Math.max(measureProductName(left,input,size),measureProductName(right,input,size));
+          if (score<fallbackScore) {fallbackScore=score;fallback=left+'\n'+right;}
+        }
+        return fallback || text;
+      }
+      function fitProductName(input,caretPosition=null) {
+        if (!input) return;
+        const current=input.value;
+        const caret=caretPosition===null ? (input.selectionStart ?? current.length) : caretPosition;
+        const plain=plainProductName(current);
+        const plainBefore=plainProductName(current.slice(0,caret));
+        const leading=(plain.match(/^\s*/)||[''])[0];
+        const trailing=(plain.match(/\s*$/)||[''])[0];
+        const text=plain.trim();
+        const isNarrow=window.matchMedia && window.matchMedia('(max-width: 345px)').matches;
+        const isMobile=window.matchMedia && window.matchMedia('(max-width: 420px)').matches;
+        const maxSize=isNarrow ? 10 : isMobile ? 11 : 12;
+        // Measure against the single-line padding, so switching from two lines back to one
+        // does not accidentally keep the narrower multiline width.
+        const horizontalPadding=isMobile ? 17 : 22;
+        const availableWidth=Math.max(24,input.clientWidth-horizontalPadding-3);
+        let size=maxSize;
+        let display=text;
+        const singleLineWidth=measureProductName(text,input,size);
+        if (singleLineWidth>availableWidth) {
+          display=splitProductName(text,input,size,availableWidth);
+          while (size>9) {
+            const lines=display.split('\n');
+            if (lines.every(line=>measureProductName(line,input,size)<=availableWidth)) break;
+            size-=0.5;
+            display=splitProductName(text,input,size,availableWidth);
+          }
+        }
+        display=leading+display+trailing;
+        const multiline=display.includes('\n');
+        input.classList.toggle('multiline',multiline);
+        input.style.fontSize=size+'px';
+        if (input.value!==display) {
+          input.value=display;
+          if (document.activeElement===input) {
+            const breakAt=display.indexOf('\n');
+            let nextCaret=plainBefore.length;
+            if (breakAt>=0 && nextCaret>breakAt) nextCaret++;
+            nextCaret=Math.min(display.length,nextCaret);
+            try {input.setSelectionRange(nextCaret,nextCaret);} catch {}
+          }
+        }
+      }
+      function toolbarSpace() {
+        const bar=document.querySelector('.toolbar');
+        const spacer=document.querySelector('.toolbar-spacer');
+        if (!bar || !spacer) return;
+        const top=parseFloat(getComputedStyle(bar).top)||0;
+        spacer.style.height=Math.ceil(bar.getBoundingClientRect().height+top)+'px';
       }
       function render() {
         const ws=workspace(), tbody=$('rows');
@@ -316,25 +415,28 @@
           if (row.type==='category') {
             tr.className='category';
             tr.innerHTML=`<td colspan="5"><div class="category-wrap">
-              <button type="button" class="drag-handle" data-drag="1" aria-label="جابه‌جایی دسته‌بندی ${esc(row.name)}" title="برای جابه‌جایی بکشید یا با کلیدهای بالا و پایین حرکت دهید">⠿</button>
               <input aria-label="عنوان دسته‌بندی" data-field="name" value="${esc(row.name)}">
-              <button type="button" class="delete" data-delete="1" aria-label="حذف دسته‌بندی">×</button>
+              <div class="row-actions">
+                <button type="button" class="drag-handle" data-drag="1" aria-label="جابه‌جایی دسته‌بندی ${esc(row.name)}" title="برای جابه‌جایی بکشید یا با کلیدهای بالا و پایین حرکت دهید">⠿</button>
+                <button type="button" class="delete" data-delete="1" aria-label="حذف دسته‌بندی">×</button>
+              </div>
             </div></td>`;
           } else {
             tr.innerHTML=`
               <td class="name-cell"><div class="name-wrap">
-                <input type="text" class="product" data-field="name" aria-label="نام محصول" placeholder="نام محصول" value="${esc(row.name)}" spellcheck="false">
-                <button type="button" class="drag-handle" data-drag="1" aria-label="جابه‌جایی محصول ${esc(row.name)}" title="برای جابه‌جایی بکشید یا با کلیدهای بالا و پایین حرکت دهید">⠿</button>
+                <textarea class="product" data-field="name" aria-label="نام محصول" placeholder="نام محصول" rows="2" spellcheck="false">${esc(row.name)}</textarea>
+                
               </div></td>
               <td><div class="weight-box">
-                <input type="text" class="weight-input" data-field="qty" aria-label="وزن یا تعداد" inputmode="decimal" autocomplete="off" value="${esc(row.qty)}">
+                <input type="text" class="weight-input" data-field="qty" aria-label="وزن یا تعداد" inputmode="decimal" autocomplete="off" value="${esc(toNum(row.qty)>0 ? row.qty : '')}">
                 <select class="unit-compact" data-field="unit" aria-label="واحد وزن">${['کیلو','گرم','عدد','بسته','کارتن'].map(u=>`<option value="${u}" ${row.unit===u?'selected':''}>${u}</option>`).join('')}</select>
               </div></td>
               <td><input type="text" class="number-field price-field" data-field="price" aria-label="قیمت واحد به تومان" inputmode="numeric" autocomplete="off" placeholder="قیمت" value="${esc(formatPriceInput(row.price))}"></td>
-              <td class="total-cell"><div class="sum-box"><span class="amount-value">${fmt(cost(row))}</span><span class="amount-unit">تومان</span></div></td>
-              <td class="delete-cell"><button type="button" class="delete" data-delete="1" aria-label="حذف ${esc(row.name||'محصول')}">×</button></td>`;
+              <td class="total-cell"><div class="sum-box"><span class="amount-value">${fmtEnglish(cost(row))}</span><span class="amount-unit">تومان</span></div></td>
+              <td class="delete-cell"><div class="row-actions"><button type="button" class="drag-handle" data-drag="1" aria-label="جابه‌جایی محصول ${esc(row.name)}" title="برای جابه‌جایی بکشید یا با کلیدهای بالا و پایین حرکت دهید">⠿</button><button type="button" class="delete" data-delete="1" aria-label="حذف ${esc(row.name||'محصول')}">×</button></div></td>`;
           }
           tbody.appendChild(tr);
+          if (row.type!=='category') fitProductName(tr.querySelector('.product'));
         }
         update();
       }
@@ -371,6 +473,9 @@
         } else if (field==='qty') {
           row.qty=cleanQty(event.target.value);
           event.target.value=row.qty;
+        } else if (field==='name' && event.target.classList.contains('product')) {
+          row.name=plainProductName(event.target.value);
+          fitProductName(event.target);
         } else row[field]=event.target.value;
         update();
       });
@@ -379,17 +484,25 @@
         const row=workspace().items.find(item=>item.id===tr?.dataset.rowId);
         const field=event.target.dataset.field;
         if (!row || !field) return;
-        row[field]=field==='price'?cleanPrice(event.target.value):field==='qty'?cleanQty(event.target.value):event.target.value;
+        row[field]=field==='price'?cleanPrice(event.target.value):field==='qty'?cleanQty(event.target.value):(field==='name' && event.target.classList.contains('product')?plainProductName(event.target.value):event.target.value);
+        if (field==='name' && event.target.classList.contains('product')) fitProductName(event.target);
         update();
       });
       $('rows').addEventListener('click', event => {
+        if (event.target.matches('.weight-input')) {
+          event.target.select();
+          return;
+        }
         if (!event.target.closest('[data-delete]')) return;
         const id=event.target.closest('tr[data-row-id]')?.dataset.rowId;
         workspace().items=workspace().items.filter(row=>row.id!==id);
         render();
       });
+      $('rows').addEventListener('focusin', event => {
+        if (event.target.matches('.weight-input') && event.target.value) event.target.select();
+      });
       $('add').addEventListener('click',()=>{
-        workspace().items.push({id:uniqueId(),type:'product',name:'',qty:'1',unit:'کیلو',price:''});
+        workspace().items.push({id:uniqueId(),type:'product',name:'',qty:'',unit:'کیلو',price:''});
         render();
         $('rows').lastElementChild?.querySelector('.product')?.focus();
       });
@@ -399,7 +512,10 @@
         $('rows').lastElementChild?.querySelector('[data-field="name"]')?.focus();
       });
       $('clear').addEventListener('click',()=>{
-        if (confirm(`تمام محصولات فاکتور ${labelMode()} پاک شوند؟`)) {workspace().items=[];render();}
+        if (confirm(`وزن تمام محصولات فاکتور ${labelMode()} صفر شود؟ نام محصولات و قیمت‌ها حفظ می‌شوند.`)) {
+          workspace().items.forEach(row=>{if(row.type!=='category') row.qty='';});
+          render();
+        }
       });
       document.querySelectorAll('.mode-tab').forEach(button => button.addEventListener('click',()=>{
         if (state.active===button.dataset.mode) return;
@@ -425,11 +541,22 @@
       $('refresh').addEventListener('click',()=>{update({overwriteDraft:true});toast('متن فاکتور '+labelMode()+' به‌روزرسانی شد');});
       $('copy').addEventListener('click',async()=>{
         const text=$('output').value;
-        try {if(window.AndroidBridge){window.AndroidBridge.copy(text);}else{await navigator.clipboard.writeText(text);}toast('متن فاکتور '+labelMode()+' کپی شد ✓');}
-        catch {
+        try {
+          if (typeof window.AndroidBridge?.copy==='function') {
+            await window.AndroidBridge.copy(text);
+          } else if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            $('output').focus();$('output').select();
+            if (!document.execCommand('copy')) throw Error('Clipboard unavailable');
+          }
+          toast('متن فاکتور '+labelMode()+' در کلیپ‌بورد کپی شد ✓');
+        } catch {
           $('output').focus();$('output').select();
-          try {if (!document.execCommand('copy')) throw Error();toast('متن فاکتور کپی شد ✓');}
-          catch {toast('متن انتخاب شد؛ گزینه کپی را بزنید');}
+          try {
+            if (!document.execCommand('copy')) throw Error('Clipboard unavailable');
+            toast('متن فاکتور '+labelMode()+' در کلیپ‌بورد کپی شد ✓');
+          } catch {toast('دسترسی به کلیپ‌بورد ممکن نشد؛ متن انتخاب شده است.');}
         }
       });
       // Pointer events make rearranging possible on touch screens, unlike native HTML drag/drop.
@@ -556,6 +683,9 @@
         finally {event.target.value='';}
       });
       $('date').textContent='📅 '+today();
+      toolbarSpace();
+      window.addEventListener('resize',toolbarSpace);
+      if (typeof ResizeObserver!=='undefined') new ResizeObserver(toolbarSpace).observe(document.querySelector('.toolbar'));
       renderMode();
     })();
   </script>
